@@ -6,42 +6,44 @@ from constants import *
 class RADARConfig:
     # RADAR parameters
     type: str = "LFM Pulse RADAR"
-    range_min : float = 75.0 # Minimum range in meters
-    range_max : float = 5000.0 # Maximum range in meters
-    frequency_min : float = 9.8e9 # Minimum frequency in Hz
-    frequency_max : float = 10e9 # Maximum frequency in Hz
-    velocity_max : float = 25.0 # Maximum velocity in m/s
-    fs : float = 500e6 # Sampling frequency in Hz
-    pulse_width : float = 0.5e-6 # Pulse width in seconds
-    fc : float = 9.9e9 # Carrier frequency in Hz
-    dwell_time : float = 38e-3 # Dwell time in seconds
-    azimuth_beamwidth : float = 15.0 # Azimuth beamwidth in degrees
-    elevation_beamwidth: float = 15.0 # Elevation beamwidth in degrees
+    range_min : float = 75.0                      # Minimum range in meters
+    range_max : float = 5000.0                    # Maximum range in meters
+    frequency_min : float = 9.8e9                 # Minimum frequency in Hz
+    frequency_max : float = 10e9                  # Maximum frequency in Hz
+    velocity_max : float = 25.0                   # Maximum velocity in m/s
+    fs : float = 500e6                            # Sampling frequency in Hz
+    pulse_width : float = 0.5e-6                  # Pulse width in seconds
+    fc : float = 9.9e9                            # Carrier frequency in Hz
+    dwell_time : float = 38e-3                    # Dwell time in seconds
+    azimuth_beamwidth : float = 15.0              # Azimuth beamwidth in degrees
+    elevation_beamwidth: float = 15.0             # Elevation beamwidth in degrees
 
     # Transmitter parameters
-    PT: float = 112 # Transmitted power in Watts
-    GT_linear: float = 63.1 # Transmitter gain in linear scale
-    GR_linear: float = 63.1 # Receiver gain in linear scale
-    system_loss_linear: float = 6.31 # System loss in linear scale
-    range_accuracy : float = 0.2  # Range accuracy in meters
-    noise_figure_linear:float = 2.51 # Noise figure (linear scale)
-    N_pulse: int = 1024 # Number of pulses
+    PT: float = 112                               # Transmitted power in Watts
+    GT_linear: float = 63.1                       # Transmitter gain in linear scale
+    GR_linear: float = 63.1                       # Receiver gain in linear scale
+    system_loss_linear: float = 6.31              # System loss in linear scale
+    range_accuracy : float = 0.2                  # Range accuracy in meters
+    noise_figure_linear:float = 2.51              # Noise figure (linear scale)
+
+    # Receiver parameters
+    N_pulse: int = 1024                           # Number of pulses
     
 
     # Derived parameters
-    wavelength: float = field(init=False) # Wavelength in meters
-    PRI: float = field(init=False)       # pulse repetition interval, seconds
-    PRF: float = field(init=False)       # pulse repetition frequency, Hz
-    N_s: int   = field(init=False)       # samples per PRI
-    k: float   = field(init=False)       # LFM chirp rate, Hz/s
-    B: float = field(init=False)       # Bandwidth in Hz
-    range_res: float = field(init=False) # Range resolution in meters
-    noise_power: float = field(init=False) # Noise power in Watts
-    TBP: float = field(init=False)   # time-bandwidth product
-    CPI_duration:   float = field(init=False)  # total CPI time, seconds
-    velocity_res:   float = field(init=False)  # Doppler velocity resolution, m/s
-    velocity_unamb: float = field(init=False)  # max unambiguous velocity, m/s
-    N_samples_pulse: int = field(init=False) # Number of samples per pulse
+    wavelength: float = field(init=False)         # Wavelength in meters
+    PRI: float = field(init=False)                # pulse repetition interval, seconds
+    PRF: float = field(init=False)                # pulse repetition frequency, Hz
+    N_s: int   = field(init=False)                # samples per PRI
+    k: float   = field(init=False)                # LFM chirp rate, Hz/s
+    B: float = field(init=False)                  # Bandwidth in Hz
+    range_res: float = field(init=False)          # Range resolution in meters
+    noise_power: float = field(init=False)        # Noise power in Watts
+    TBP: float = field(init=False)                # time-bandwidth product
+    CPI_duration:   float = field(init=False)     # total CPI time, seconds
+    velocity_res:   float = field(init=False)     # Doppler velocity resolution, m/s
+    velocity_unamb: float = field(init=False)     # max unambiguous velocity, m/s
+    N_samples_pulse: int = field(init=False)      # Number of samples per pulse
 
 
     def __post_init__(self):
