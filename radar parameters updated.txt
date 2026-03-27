@@ -1,0 +1,20 @@
+pt
+mti
+cfat_threshold
+no. of channel
+elecnt
+no. of pulse
+freq_code
+prf_code
+dwell_id
+d1
+pw_code
+mod_code
+bw_code
+st_range
+ed_rng
+alpha
+act_boresight
+beta
+ec1
+ec2
