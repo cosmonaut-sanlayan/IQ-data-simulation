@@ -11,25 +11,26 @@ class RADARConfig:
     frequency_min : float = 9.8e9                 # Minimum frequency in Hz
     frequency_max : float = 10e9                  # Maximum frequency in Hz
     velocity_max : float = 25.0                   # Maximum velocity in m/s
-    fs : float = 500e6                            # Sampling frequency in Hz
-    pulse_width : float = 0.5e-6                  # Pulse width in seconds
+    fs : int = 400e6                            # Sampling frequency in Hz
+    pulse_width : float = 0.4e-6                  # Pulse width in seconds
     fc : float = 9.9e9                            # Carrier frequency in Hz
-    dwell_time : float = 38e-3                    # Dwell time in seconds
-    azimuth_beamwidth : float = 15.0              # Azimuth beamwidth in degrees
+    dwell_time : float = 388e-3                   # Dwell time in seconds
+    azimuth_beamwidth : float = 7.0               # Azimuth beamwidth in degrees
     elevation_beamwidth: float = 15.0             # Elevation beamwidth in degrees
+    elevation_angle: float = 30.0                 # Elevation angle in degrees
+    azimuth_angle: float = 110.0                  # Azimuth angle in degrees
 
     # Transmitter parameters
-    PT: float = 112                               # Transmitted power in Watts
-    GT_linear: float = 63.1                       # Transmitter gain in linear scale
-    GR_linear: float = 63.1                       # Receiver gain in linear scale
-    system_loss_linear: float = 6.31              # System loss in linear scale
+    PT: float = 12.9                              # Transmitted power in Watts
+    GT: float = 21.6                              # Transmitter gain in dBi
+    GR: float = 21.6                              # Receiver gain in dBi
+    system_loss: float = 6.0                      # System loss in dB
     range_accuracy : float = 0.2                  # Range accuracy in meters
-    noise_figure_linear:float = 2.51              # Noise figure (linear scale)
+    noise_figure:float = 4.5                      # Noise figure in dB
 
     # Receiver parameters
     N_pulse: int = 1024                           # Number of pulses
     
-
     # Derived parameters
     wavelength: float = field(init=False)         # Wavelength in meters
     PRI: float = field(init=False)                # pulse repetition interval, seconds
@@ -55,7 +56,7 @@ class RADARConfig:
         self.N_s = int(round(self.PRI * self.fs))
         self.k = self.B / self.pulse_width
         self.range_res = c / (2 * self.B)
-        self.noise_power = k_B * T_0 * self.noise_figure_linear * self.B
+        #self.noise_power = k_B * T_0 * self.noise_figure_linear * self.B
         self.TBP = self.B * self.pulse_width  
         self.CPI_duration   = self.N_pulse * self.PRI
         self.velocity_res   = self.wavelength / (2 * self.CPI_duration)
@@ -82,9 +83,9 @@ class RADARConfig:
         print(f"Azimuth Beamwidth: {self.azimuth_beamwidth} degrees")
         print(f"Elevation Beamwidth: {self.elevation_beamwidth} degrees")
         print(f"Transmitted Power: {self.PT} W")
-        print(f"Transmitter Gain: {10 * np.log10(self.GT_linear)} dB")
-        print(f"Receiver Gain: {10 * np.log10(self.GR_linear)} dB")
-        print(f"System Loss: {10 * np.log10(self.system_loss_linear)} dB")
+        print(f"Transmitter Gain: {self.GT} dBi")
+        print(f"Receiver Gain: {self.GR} dBi")
+        print(f"System Loss: {self.system_loss} dB")
         print(f"Bandwidth: {self.B/1e6} MHz")
         print(f"Wavelength: {self.wavelength:.3e} m")
         print(f"Pulse Repetition Interval (PRI): {self.PRI*1e3:.3f} ms")
@@ -92,21 +93,22 @@ class RADARConfig:
         print(f"Range Resolution: {self.range_res:.3f} meters")
         print(f"Number of Samples per PRI: {self.N_s}")
         print(f"LFM Chirp Rate: {self.k:.3f} Hz/s")
-        print(f"Noise Power: {self.noise_power:.3e} W")
+        #print(f"Noise Power: {self.noise_power:.3e} W")
         print(f"Time-Bandwidth Product: {self.TBP:.3f}")
         print(f"CPI Duration: {self.CPI_duration:.3f} seconds")
         print(f"Velocity Resolution: {self.velocity_res:.3f} m/s")
         print(f"Max Unambiguous Velocity: {self.velocity_unamb:.3f} m/s")
         print(f"Range Accuracy: {self.range_accuracy:.3f} meters")
-        print(f"Noise Figure: {10 * np.log10(self.noise_figure_linear)} dB")
+        print(f"Noise Figure: {self.noise_figure} dB")
         print(f"Number of Pulses (CPI)  : {self.N_pulse}")
         print(f"Samples per Pulse       : {self.N_samples_pulse}")
-
+    
+    def db_to_linear(self, db_value):
+        return 10 ** (db_value / 10)
 
 def main():
     radar_config = RADARConfig()
     radar_config.summary()
-
 
 if __name__ == "__main__":
     main()
